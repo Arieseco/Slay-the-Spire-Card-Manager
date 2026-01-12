@@ -15,7 +15,6 @@ export const cards = pgTable("cards", {
   characterColor: characterColorEnum("character_color").notNull(), // RED, GREEN, BLUE, PURPLE, COLORLESS, CURSE
   rarity: rarityEnum("rarity").notNull(), // BASIC, COMMON, UNCOMMON, RARE, SPECIAL
   type: cardTypeEnum("type").notNull(), // ATTACK, SKILL, POWER, STATUS, CURSE
-  imageName: text("image_name"), // 画像ファイル名 (例: iron_wave.png)
 });
 
 // 2. card_variants テーブル (性能・UG管理)
@@ -29,6 +28,7 @@ export const cardVariants = pgTable("card_variants", {
   damage: integer("damage"), // ダメージ値
   block: integer("block"), // ブロック値
   magicNumber: integer("magic_number"), // ドロー数、付与スタック数など
+  imageName: text("image_name"), // 画像ファイル名 (例: iron_wave.png)
 });
 
 // 3. keywords テーブル (用語集)
