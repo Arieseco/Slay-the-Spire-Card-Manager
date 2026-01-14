@@ -1,9 +1,9 @@
 import { pgTable, serial, text, integer, boolean, pgEnum, primaryKey } from "drizzle-orm/pg-core";
 
 // ENUM定義
-export const characterColorEnum = pgEnum("character_color", ["アイアンクラッド", "サイレント", "ディフェクト", "ウォッチャー", "共通", "呪い"]);
-export const rarityEnum = pgEnum("rarity", ["スターター", "コモン", "アンコモン", "レア", "特殊"]);
-export const cardTypeEnum = pgEnum("card_type", ["アタック", "スキル", "パワー", "状態異常", "呪い"]);
+export const characterColorEnum = pgEnum("character_color", ["RED", "GREEN", "BLUE", "PURPLE", "COLORLESS", "CURSE"]);
+export const rarityEnum = pgEnum("rarity", ["BASIC", "COMMON", "UNCOMMON", "RARE", "SPECIAL"]);
+export const cardTypeEnum = pgEnum("card_type", ["ATTACK", "SKILL", "POWER", "STATUS", "CURSE"]);
 
 // 1. cards テーブル (基本データ)
 // カードの「アイデンティティ」を管理します。アップグレードに関わらず不変の情報を格納します。

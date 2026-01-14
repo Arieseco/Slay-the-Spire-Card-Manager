@@ -1,0 +1,11 @@
+// 1. cards テーブル (基本データ)
+// カードの「アイデンティティ」を管理します。アップグレードに関わらず不変の情報を格納します。
+export const cards = pgTable("cards", {
+  id: serial("id").primaryKey(), // 内部管理用ID
+  cardKey: text("card_key").notNull().unique(), // 英語名ベースのキー (例: iron_wave)
+  nameJp: text("name_jp").notNull(), // 日本語表示名 (例: 鉄波)
+  nameEn: text("name_en").notNull(), // 英語表示名 (例: Iron Wave)
+  characterColor: characterColorEnum("character_color").notNull(), // RED, GREEN, BLUE, PURPLE, COLORLESS, CURSE
+  rarity: rarityEnum("rarity").notNull(), // BASIC, COMMON, UNCOMMON, RARE, SPECIAL
+  type: cardTypeEnum("type").notNull(), // ATTACK, SKILL, POWER, STATUS, CURSE
+});

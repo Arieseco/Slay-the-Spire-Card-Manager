@@ -144,7 +144,17 @@ app.post("/card-variants", async (c) => {
 // バリアント編集フォーム
 app.get("/card-variants/:id/edit", async (c) => {
   const id = parseInt(c.req.param("id"));
-  const [variant] = await db.select().from(cardVariants).where(eq(cardVariants.id, id));
+  const [variant] = await db.select({
+    id: cardVariants.id,
+    cardId: cardVariants.cardId,
+    isUpgraded: cardVariants.isUpgraded,
+    cost: cardVariants.cost,
+    description: cardVariants.description,
+    damage: cardVariants.damage,
+    block: cardVariants.block,
+    magicNumber: cardVariants.magicNumber,
+    imageName: cardVariants.imageName,
+  }).from(cardVariants).where(eq(cardVariants.id, id));
   const allCards = await db.select({
     id: cards.id,
     nameJp: cards.nameJp,
